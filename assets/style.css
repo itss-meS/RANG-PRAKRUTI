@@ -1,0 +1,220 @@
+/*
+  style.css — 60 / 30 / 10 light theme for "RangPrakruti"
+
+  Direction: a sketchbook-meets-blueprint workspace. Cool paper tones
+  (not the common warm-cream/terracotta AI look) with a single confident
+  cobalt->magenta accent that stands for the act of transformation:
+  a flat grayscale sketch becoming colour.
+
+    60%  --bg            cool paper, page background
+    30%  --surface        panels, sidebar, cards
+    10%  --accent / accent-2   buttons, active states, the signature rail
+
+  Type:
+    Display  -> Space Grotesk  (headline, technical/geometric character)
+    Body/UI  -> Inter
+    Mono     -> IBM Plex Mono  (status tags, technical captions)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+
+:root {
+  --bg: #F4F5F7;            /* 60% dominant */
+  --surface: #EAECF0;        /* 30% secondary */
+  --surface-2: #DDE1E8;      /* 30% secondary, deeper */
+  --line: #CBD1DA;
+  --ink: #20242C;
+  --muted: #6B7280;
+  --accent: #4361EE;         /* 10% accent */
+  --accent-2: #D6336C;       /* 10% accent, paired for the gradient rail */
+  --success: #2F9E68;
+  --radius: 10px;
+}
+
+/* ---------- base ---------- */
+html, body, [class*="css"] {
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: var(--ink);
+}
+
+.stApp {
+  background: var(--bg);
+}
+
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+/* ---------- sidebar (30%) ---------- */
+[data-testid="stSidebar"] {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+[data-testid="stSidebar"] .block-container {
+  padding-top: 1.5rem;
+}
+
+/* ---------- hero ---------- */
+.hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.hero-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 2.4rem;
+  line-height: 1.05;
+  margin: 0 0 0.4rem 0;
+  color: var(--ink);
+}
+
+.hero-title span {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 640px;
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- status tag ---------- */
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px rgba(47, 158, 104, 0.18);
+}
+
+.status-dot.demo {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.18);
+}
+
+/* ---------- panel cards ---------- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem 0.6rem 1.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.panel-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* ---------- the signature transform rail ---------- */
+.transform-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 320px;
+  padding-top: 2.4rem;
+}
+
+.transform-rail .bar {
+  width: 5px;
+  flex: 1;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  opacity: 0.85;
+}
+
+.transform-rail .badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.2rem;
+  margin: 0.6rem 0;
+  box-shadow: 0 4px 14px rgba(67, 97, 238, 0.35);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ---------- buttons ---------- */
+.stButton > button {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  transition: all 0.15s ease;
+}
+
+.stButton > button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+div[data-testid="stDownloadButton"] > button,
+.stButton > button[kind="primary"] {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: white;
+  border: none;
+}
+
+div[data-testid="stDownloadButton"] > button:hover,
+.stButton > button[kind="primary"]:hover {
+  filter: brightness(1.06);
+  color: white;
+}
+
+/* ---------- canvas container ---------- */
+[data-testid="stVerticalBlock"] canvas {
+  border-radius: var(--radius);
+}
+
+/* ---------- misc ---------- */
+hr {
+  border-color: var(--line);
+}
+
+footer {
+  visibility: hidden;
+}
